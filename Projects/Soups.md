@@ -93,11 +93,11 @@ What about expectation values though? Let's have some function of the loops. i.e
 
 Then we can come up with
 $$
-\langle F\rangle = \sum_{n} \left[\prod_{l\in L_D} f(l)^{n_l}\right]p(n) = \prod_{l\in L_D}e^{\lambda m_l [f(l)-1]}.
+\langle F\rangle = \sum_{n} \left[\prod_{l\in L_D} f(l)^{n_l}\right]p(n)Z_D = \prod_{l\in L_D}e^{\lambda m_l f(l)}.
 $$
 But this can be simplified even further, because what we have to find is the sum of $f$ over all types of loops. For example. Say that $f$ is given over loops by multiplying values over a link, i.e. we have some matrix $F_{xy} = P_{xy} f(x\to y)$ from which we get that for all loops of length $k$ the sum is given by $\tr F^k/k$ which implies that
 $$
-\langle F\rangle = e^{\lambda \tr\log (1 - P + F)}= \det(1-P+F)^{-\lambda}.
+\langle F\rangle = e^{\lambda \tr\log (1 - F)}= \det(1-F)^{-\lambda}.
 $$
 This is quite a cool formula because we can pathintegralify it! I mean I don't know how yet, but eventually we will be able to since path integrals are determinants. What is interesting here is that it looks that the theory is Bosonic for positive  $\lambda$ and Fermionic for negative ones strictly by the sign of the determinant. I am not sure, however, that this is even the case because of bosonization and the fact that the central charge is $-2\lambda$ in the continuum. But we'll see. Btw, is what we just calculated a local observable? I mean it kinda feels like it.
 
