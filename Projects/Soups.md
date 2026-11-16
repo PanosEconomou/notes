@@ -128,5 +128,5 @@ The first observable that we can calculate is the sphere partition function. In 
 
 In this case, we can calculate it as the inner product of two vacuum states, where $D\setminus A\cong A$ with $A$ being a disk of radius $R$, or so would I expect to be honest. We will figure out to what extent I am being dumb. The inner product is well defined to be
 $$
-Z_D = Z_A^2 \sum_{E,F} \alpha_A(E) \alpha_{A}(F).
+Z_D = Z_A^2 \sum_{E,F} \alpha_A(E) \alpha_{A}(F)C_{EF}.
 $$
