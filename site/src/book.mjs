@@ -1,6 +1,6 @@
 // One place that turns the notes collection into the book (cached per build).
 import { getCollection } from 'astro:content';
-import { buildBook } from 'outback/content';
+import { buildBook } from '#outback/content';
 
 let cached;
 export async function getBook() {

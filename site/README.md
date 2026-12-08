@@ -18,12 +18,16 @@ npm run build     # static site in dist/
 
 ## Updating outback
 
-Netlify's npm won't fetch from git, so outback is pinned to a commit through GitHub's
-tarball link. To move to the newest outback:
+outback lives in `site/outback` as a git submodule (Netlify's npm only installs from the
+npm registry, and git brings the submodule in when it clones). The site imports it as
+`#outback/...` through the `imports` field in `package.json`.
+
+After cloning: `git submodule update --init`.
+To move to the newest outback:
 
 ```sh
-cd site
-npm install "outback@https://codeload.github.com/PanosEconomou/outback/tar.gz/$(git ls-remote https://github.com/PanosEconomou/outback main | cut -f1)"
+git submodule update --remote site/outback
+git commit -am "Update outback"
 ```
 
-then commit `package.json` and `package-lock.json`.
+If outback gains a new dependency, add it to `site/package.json` too.
