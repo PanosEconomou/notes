@@ -7,7 +7,7 @@ import { site } from '../site.mjs';
 const book = await getBook();
 const counts = `${book.notes.length} notes · ${book.chapters.length} chapters · ${book.terms.length} terms`;
 ---
-<Layout title="Notebook" cursor={site.cursor} bodyClass="home"
+<Layout title="Notebook" cursor={site.cursor} measure={site.measure} bodyClass="home"
   description="Panos' physics and maths notebook: notes with contents and an index of defined terms.">
   <Hero />
   <main class="sheet" id="sheet" data-ink-surface>

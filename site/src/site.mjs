@@ -2,6 +2,7 @@
 export const site = {
   siteName: 'Notebook',
   cursor: { wobble: 0.75, drag: 0.55, speed: 2 },
+  measure: { text: '46rem', wide: '920px' },   // notes read wider than the blog's 36rem
   math: {
     font: 'stix2',            // MathJax 4 math font, matched to Source Serif 4
     macros: {                 // carried over from the old site
