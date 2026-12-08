@@ -9,6 +9,6 @@
   },
   "dependencies": {
     "astro": "^7.4.14",
-    "outback": "github:PanosEconomou/outback#main"
+    "outback": "https://codeload.github.com/PanosEconomou/outback/tar.gz/4f2c7c27bca07e7500e03a0f2ee5a3551a4b245b"
   }
 }

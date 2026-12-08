@@ -15,3 +15,15 @@ npm run build     # static site in dist/
 - `src/book.mjs`: chapter names and the "also here" threshold
 - `src/pages/index.astro`: home (contents + index)
 - `src/pages/[note].astro`: one page per note, at the old addresses (`/Defects+Gauging`)
+
+## Updating outback
+
+Netlify's npm won't fetch from git, so outback is pinned to a commit through GitHub's
+tarball link. To move to the newest outback:
+
+```sh
+cd site
+npm install "outback@https://codeload.github.com/PanosEconomou/outback/tar.gz/$(git ls-remote https://github.com/PanosEconomou/outback main | cut -f1)"
+```
+
+then commit `package.json` and `package-lock.json`.
