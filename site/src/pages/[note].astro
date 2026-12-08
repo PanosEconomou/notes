@@ -1,0 +1,29 @@
+---
+// One page per note, at the same addresses as the old site: /Defects+Gauging
+import { getCollection, render } from 'astro:content';
+import Layout from 'outback/components/Layout.astro';
+import Book from 'outback/components/Book.astro';
+import Disc from 'outback/components/Disc.astro';
+import { getBook } from '../book.mjs';
+import { site } from '../site.mjs';
+
+export async function getStaticPaths() {
+  const notes = await getCollection('notes');
+  return notes.map((entry) => ({ params: { note: entry.id.split('/').join('+') }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const book = await getBook();
+const n = book.byId.get(entry.id);
+const { Content } = await render(entry);
+---
+<Layout title={`${n.title} · Notebook`} cursor={site.cursor}>
+  <main class="note">
+    <p class="crumb"><button class="crumb-btn" type="button" data-open="contents">{n.chapterNum} {n.chapter} · {n.num}</button></p>
+    <Content />
+    {n.seeAlso.length > 0 && (
+      <p class="seealso">See also {n.seeAlso.map((m, i) => (<>{i > 0 && ' · '}<a href={m.url}>{m.title}</a></>))}</p>
+    )}
+  </main>
+  <Disc label={n.num} />
+  <Book current={n.url} overlay src="/" />
+</Layout>

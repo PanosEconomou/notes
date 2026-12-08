@@ -1,0 +1,12 @@
+// Site-wide settings passed to outback.
+export const site = {
+  siteName: 'Notebook',
+  cursor: { wobble: 0.75, drag: 0.55, speed: 2 },
+  math: {
+    font: 'stix2',            // MathJax 4 math font, matched to Source Serif 4
+    macros: {                 // carried over from the old site
+      R: '\\mathbb{R}', part: '\\partial', empty: '\\emptyset',
+      lang: '\\langle', rang: '\\rangle', sub: '\\subset', and: '\\vee',
+    },
+  },
+};

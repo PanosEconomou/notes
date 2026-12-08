@@ -1,3 +1,10 @@
-# netlify.toml
+# The site moved to /site (Astro + outback). If Netlify's base directory is still set to
+# host/notebook, this file is the one it reads, so it builds /site from here.
+# Once the base directory is set to "site" (or cleared), the root netlify.toml takes over.
 [build]
-  ignore = "false" 
+  ignore = "false"
+  command = "cd ../../site && npm ci && npm run build"
+  publish = "../../site/dist"
+
+[build.environment]
+  NODE_VERSION = "22"

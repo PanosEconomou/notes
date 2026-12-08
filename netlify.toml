@@ -1,0 +1,8 @@
+# Netlify builds the site in site/, which reads the note folders next to it.
+[build]
+  base = "site"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
