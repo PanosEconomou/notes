@@ -5,7 +5,6 @@ import Hero from '../components/Hero.astro';
 import { getBook } from '../book.mjs';
 import { site } from '../site.mjs';
 const book = await getBook();
-const counts = `${book.notes.length} notes · ${book.chapters.length} chapters · ${book.terms.length} terms`;
 ---
 <Layout title="Notebook" cursor={site.cursor} measure={site.measure} bodyClass="home"
   description="Panos' physics and maths notebook: notes with contents and an index of defined terms.">
@@ -15,7 +14,6 @@ const counts = `${book.notes.length} notes · ${book.chapters.length} chapters �
       <span class="grab" aria-hidden="true"></span>
       <button class="cue" type="button" data-open="contents">
         <span class="cue-word">Contents</span>
-        <span class="cue-meta">{counts}</span>
         <svg class="cue-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
@@ -37,12 +35,10 @@ const counts = `${book.notes.length} notes · ${book.chapters.length} chapters �
   .cue { all: unset; cursor: pointer; display: inline-flex; align-items: baseline; gap: 10px; padding: 4px 14px; border-radius: var(--radius-pill); }
   .cue:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .cue-word { font: 600 20px/1.2 var(--font-display); color: var(--accent); }
-  .cue-meta { font: 400 12.5px/1.4 var(--font-text); color: var(--mute); font-variant-numeric: tabular-nums; }
   .cue-arrow { width: 14px; height: 14px; align-self: center; color: var(--accent); }
   .cue.nudge .cue-arrow { animation: nb-nudge 1.4s cubic-bezier(.2,.7,.2,1) 2; }
   @keyframes nb-nudge { 0%, 100% { transform: none; } 40% { transform: translateY(4px); } }
   .home .part { scroll-margin-top: calc(var(--header-h) + 8px); }
-  @media (max-width: 600px) { .cue-meta { display: none; } }
 </style>
 <script>
   // once the title has typed itself, the arrow nudges twice: the contents is down there
