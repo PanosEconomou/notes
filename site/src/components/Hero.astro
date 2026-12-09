@@ -71,7 +71,10 @@
   const hero = document.querySelector('[data-hero]');
 
   // the title types itself: Notesbo, then three backspaces, then book
-  if (typer && !reduce) {
+  // it types once per visit; coming back to the home page shows the finished word
+  let typed = false;
+  try { typed = sessionStorage.getItem('nb-typed') === '1'; sessionStorage.setItem('nb-typed', '1'); } catch {}
+  if (typer && !reduce && !typed) {
     const script = 'Notesbo\b\b\bbook';
     let shown = '', i = 0;
     typer.textContent = '';

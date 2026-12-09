@@ -6,7 +6,7 @@ import { getBook } from '../book.mjs';
 import { site } from '../site.mjs';
 const book = await getBook();
 ---
-<Layout title="Notebook" cursor={site.cursor} measure={site.measure} icon={site.icon} bodyClass="home"
+<Layout title="Notebook" cursor={site.cursor} measure={site.measure} icon={site.icon} preview={site.preview} bodyClass="home"
   description="Panos' physics and maths notebook: notes with contents and an index of defined terms.">
   <Hero />
   <main class="sheet" id="sheet" data-ink-surface>

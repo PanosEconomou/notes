@@ -56,7 +56,7 @@ Incomplete, hard to understand notes on various subjects that at some point I ne
   * [Conformal Group](Quantum_Fields/Conformal_Group.md)
   * [Minimal Models](Quantum_Fields/Minimal_Models.md)
   * [Path Integrals](Quantum_Fields/Path_Integrals.md)
-  * [Renormalization Group](host/notebook/public/NOTES/Quantum_Fields/Renormalization_Group.md)
+  * [Renormalization Group](Quantum_Fields/Renormalization_Group.md)
   * [Spinors](Quantum_Fields/Spinors.md)
   * [Symmetry Braking](Quantum_Fields/Symmetry_Breaking.md)
   * [Warm Quantum Fields](Quantum_Fields/Thermal_QFT.md)
