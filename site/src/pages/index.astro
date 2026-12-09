@@ -17,7 +17,7 @@ const book = await getBook();
         <svg class="cue-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </button>
     </div>
-    <Book book={book} math={site.math} />
+    <Book book={book} math={site.math} numbers={site.contents.numbers} />
   </main>
 </Layout>
 
@@ -28,6 +28,8 @@ const book = await getBook();
     position: relative; z-index: 1; background: var(--bg); min-height: 100svh;
     border-top: 1px solid var(--line-strong); border-radius: var(--radius-xl) var(--radius-xl) 0 0;
   }
+  /* keep the page tall enough that the bar stays stuck while a search shortens the lists */
+  .sheet .book { min-height: 100svh; }
   /* the lip already says Contents */
   .sheet .part#contents { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .lip { display: grid; justify-items: center; gap: 6px; padding: 10px var(--gutter) 2px; }
