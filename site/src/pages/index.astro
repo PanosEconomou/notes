@@ -8,41 +8,17 @@ const book = await getBook();
 ---
 <Layout title="Notebook" cursor={site.cursor} measure={site.measure} icon={site.icon} preview={site.preview} bodyClass="home"
   description="Panos' physics and maths notebook: notes with contents and an index of defined terms.">
-  <Hero />
+  <Hero notes={book.notes.map((n) => ({ url: n.url, num: n.num, title: n.title, description: n.description }))} />
   <main class="sheet" id="sheet" data-ink-surface>
-    <div class="lip">
-      <span class="grab" aria-hidden="true"></span>
-      <button class="cue" type="button" data-open="contents">
-        <span class="cue-word">Contents</span>
-        <svg class="cue-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </button>
-    </div>
     <Book book={book} math={site.math} numbers={site.contents.numbers} />
   </main>
 </Layout>
 
 <style is:global>
-  .home { --peek: 128px; }
-  /* the contents is a sheet that rises over the cover; its lip and search bar show above the fold */
-  .sheet {
-    position: relative; z-index: 1; background: var(--bg); min-height: 100svh;
-    border-top: 1px solid var(--line-strong); border-radius: var(--radius-xl) var(--radius-xl) 0 0;
-  }
+  /* the contents page starts below the cover, at a thin line that the pen draws as you scroll */
+  .sheet { position: relative; z-index: 1; background: var(--bg); min-height: 100svh; border-top: 1px solid var(--line); }
+  .sheet.drawing { border-top-color: transparent; }
   /* keep the page tall enough that the bar stays stuck while a search shortens the lists */
   .sheet .book { min-height: 100svh; }
-  /* the lip already says Contents */
-  .sheet .part#contents { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .lip { display: grid; justify-items: center; gap: 6px; padding: 10px var(--gutter) 2px; }
-  .grab { width: 40px; height: 4px; border-radius: var(--radius-pill); background: var(--line-strong); }
-  .cue { all: unset; cursor: pointer; display: inline-flex; align-items: baseline; gap: 10px; padding: 4px 14px; border-radius: var(--radius-pill); }
-  .cue:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .cue-word { font: 600 20px/1.2 var(--font-display); color: var(--accent); }
-  .cue-arrow { width: 14px; height: 14px; align-self: center; color: var(--accent); }
-  .cue.nudge .cue-arrow { animation: nb-nudge 1.4s cubic-bezier(.2,.7,.2,1) 2; }
-  @keyframes nb-nudge { 0%, 100% { transform: none; } 40% { transform: translateY(4px); } }
   .home .part { scroll-margin-top: calc(var(--header-h) + 8px); }
 </style>
-<script>
-  // once the title has typed itself, the arrow nudges twice: the contents is down there
-  document.addEventListener('hero:typed', () => setTimeout(() => document.querySelector('.cue')?.classList.add('nudge'), 300), { once: true });
-</script>

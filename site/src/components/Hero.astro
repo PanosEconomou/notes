@@ -1,7 +1,11 @@
 ---
-// The home page's cover: the manifold from the original site, drawing itself in, and the
-// typewritten title (Notesbo, backspace, book). As the contents sheet rises over it, the
-// manifold un-draws, the way scrolling used to erase it.
+// The home page's cover, a title page: the manifold from the original site draws itself in and the
+// title types itself. Scrolling runs the drawing backwards like a pen lifting off; then p drops onto
+// the page and draws the line where the contents page starts. Under the subtitle, the notebook falls
+// open at a random note.
+interface Props { notes?: { url: string; num: string; title: string; description: string }[] }
+const { notes = [] } = Astro.props;
+const opened = notes.filter((n) => n.description);
 ---
 <header class="hero" data-hero>
   <div class="hero-in">
@@ -33,13 +37,33 @@
       <h1 class="typer" aria-label="Notebook"><span data-typer aria-hidden="true">Notebook</span><span class="caret" aria-hidden="true"></span></h1>
       <hr />
       <p class="hero-sub">Panos' Physics and Math Notes</p>
+      {opened.length > 0 && <p class="opened" data-opened hidden></p>}
     </div>
   </div>
+  <a class="hero-cue" href="#contents" data-open="contents">Contents<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3.5 8.5 8 13l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </header>
+<script type="application/json" id="nb-opened" set:html={JSON.stringify(opened)} />
 
 <style is:global>
-  .hero { position: sticky; top: 0; z-index: 0; height: calc(100svh - var(--peek, 128px)); min-height: 420px; display: grid; place-items: center; padding: 24px var(--gutter) 0; overflow: hidden; }
-  .hero-in { width: min(1200px, 100%); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 24px 48px; transition: opacity .1s linear; }
+  .hero { position: relative; height: 100svh; min-height: 480px; display: grid; place-items: center; padding: 24px var(--gutter) 64px; }
+  .hero-in { width: min(1200px, 100%); display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: 24px 48px; }
+  .hero-cue {
+    position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); display: grid; justify-items: center; gap: 6px;
+    font: 600 13px/1 var(--font-text); letter-spacing: .18em; text-transform: uppercase; color: var(--mute); border: 0;
+  }
+  .hero-cue svg { width: 16px; height: 16px; color: var(--accent); animation: nb-nudge 1.6s cubic-bezier(.2,.7,.2,1) 3 1s; }
+  @keyframes nb-nudge { 0%, 100% { transform: none; } 40% { transform: translateY(4px); } }
+  /* the notebook falls open somewhere */
+  .opened { margin: 18px 0 0 auto; max-width: 30rem; font: italic 400 15.5px/1.55 var(--font-text); color: var(--mute); }
+  .opened a { color: var(--ink); font-style: normal; border-bottom: 1px dotted var(--line-strong); }
+  .opened .first { display: block; margin-top: 2px; }
+  .opened .again { all: unset; cursor: pointer; color: var(--accent); font-style: normal; font-size: 13px; margin-left: 6px; white-space: nowrap; border-radius: var(--radius-pill); }
+  .opened .again:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .opened.in { animation: nb-rise .45s cubic-bezier(.2,.7,.2,1); }
+  /* the pen that leaves the drawing and draws the page's line */
+  .pen-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 5; overflow: visible; }
+  .pen-layer circle { fill: var(--accent); }
+  .pen-layer line { stroke-width: 1; stroke-linecap: round; }
   .hero-art { margin: 0; }
   .manifold { display: block; width: 100%; height: auto; max-height: 62svh; overflow: visible; }
   /* starts undrawn (attributes in the SVG); the script below draws it in */
@@ -59,14 +83,14 @@
     .hero-in { grid-template-columns: minmax(0, 1fr); justify-items: center; }
     .manifold { max-height: 40svh; width: min(90vw, 520px); }
     .welcome { text-align: center; width: min(90vw, 420px); }
+    .opened { margin-inline: auto; }
   }
-  @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .caret, .hero-cue svg { animation: none; } }
 </style>
 
 <script>
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const art = document.querySelector('[data-manifold]');
-  const inner = document.querySelector('.hero-in');
   const typer = document.querySelector('[data-typer]');
   const hero = document.querySelector('[data-hero]');
 
@@ -88,36 +112,73 @@
     setTimeout(tick, 400);
   } else document.dispatchEvent(new CustomEvent('hero:typed'));
 
-  // set each part directly (a CSS calc() on a unitless number is not understood everywhere)
+  // ---- the drawing: parts are set directly (a CSS calc() on a unitless number is not understood everywhere)
   const lines = art.querySelectorAll('.edge, .curve'), tints = art.querySelectorAll('.tint');
-  const fades = art.querySelectorAll('.arrow, .pt.moving, .glyph');
-  function paint(d) {
-    const off = String(1 - d), op = d.toFixed(4);
-    lines.forEach((el) => { el.style.strokeDashoffset = off; });
-    tints.forEach((el) => { el.style.fillOpacity = String(0.12 * d); });
-    fades.forEach((el) => { el.style.opacity = op; });
-  }
-  if (reduce) paint(1);
+  const lifts = art.querySelectorAll('.arrow, .pt.moving, .glyph'), p = art.querySelector('.pt:not(.moving)');
+  const welcome = document.querySelector('.welcome'), sheet = document.querySelector('.sheet');
+  const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const seg = (s, a, b) => Math.max(0, Math.min(1, (s - a) / (b - a)));
 
-  // draw in over 3s (the original's ease-in), then let scrolling erase it
-  let intro = reduce ? 1 : 0, start = null;
-  const ease = (t) => { // cubic-bezier(.7,0,.84,0), approximated
-    return t * t * t * (1.0 + 0.0 * t);
-  };
+  // the pen: a dot and a line above the page, used while scrolling from the cover to the contents
+  const NS = 'http://www.w3.org/2000/svg';
+  const layer = document.createElementNS(NS, 'svg'); layer.setAttribute('class', 'pen-layer'); layer.setAttribute('aria-hidden', 'true');
+  const dot = document.createElementNS(NS, 'circle'), rule = document.createElementNS(NS, 'line');
+  layer.append(dot, rule); document.body.appendChild(layer);
+  const px = +p.getAttribute('cx'), py = +p.getAttribute('cy');
+
+  function paint(d, s) {
+    // d: how far the intro has drawn (0 → 1); s: scroll from the cover to the contents (0 → 1)
+    const back = ease(seg(s, 0, .5)), shown = d * (1 - back);
+    lines.forEach((el) => { el.style.strokeDashoffset = String(1 - shown); });
+    tints.forEach((el) => { el.style.fillOpacity = String(.12 * d * (1 - seg(s, 0, .35))); });
+    const lift = d * (1 - seg(s, 0, .28));
+    lifts.forEach((el) => { el.style.opacity = String(lift); });
+    welcome.style.opacity = String(1 - .8 * seg(s, .1, .6));
+    // p drops onto the line where the contents page starts, then draws it out to both edges
+    const drop = ease(seg(s, .45, .75)), grow = ease(seg(s, .7, 1)), active = s > .45 && s < 1;
+    p.style.opacity = s > .45 ? '0' : String(Math.min(1, d * 4));
+    const m = art.getScreenCTM();
+    if (active && m) {
+      const a = new DOMPoint(px, py).matrixTransform(m), y = sheet.getBoundingClientRect().top;
+      dot.setAttribute('cx', a.x.toFixed(1)); dot.setAttribute('cy', (a.y + (y - a.y) * drop).toFixed(1));
+      dot.setAttribute('r', (3 * m.a * (1 - .6 * grow)).toFixed(2));
+      rule.setAttribute('x1', (a.x * (1 - grow)).toFixed(1)); rule.setAttribute('x2', (a.x + (innerWidth - a.x) * grow).toFixed(1));
+      rule.setAttribute('y1', y.toFixed(1)); rule.setAttribute('y2', y.toFixed(1));
+      rule.style.stroke = `color-mix(in srgb, var(--accent) ${Math.round(100 - 100 * grow)}%, var(--line))`;
+    }
+    dot.style.opacity = active && grow < 1 ? '1' : '0';
+    rule.style.opacity = active && grow > 0 ? '1' : '0';
+    sheet.classList.toggle('drawing', active);   // the page's own line hides while the pen draws it
+  }
+
+  // draw in over 3 s (an ease-in, like the original), then follow the scroll
+  let start = null, ticking = false;
+  const progress = () => Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * 0.7)));
   function frame(now) {
     if (start === null) start = now;
-    if (!reduce) intro = Math.min(1, ease(Math.min(1, (now - start) / 3000)));
-    const h = hero.offsetHeight || 1;
-    const p = reduce ? 0 : Math.min(1, Math.max(0, scrollY / (h * 0.85)));
-    const draw = intro * (1 - p) * (1 - p);
-    paint(draw);
-    inner.style.opacity = (1 - 0.75 * p).toFixed(3);
-    if (!reduce && (intro < 1 || p > 0 || scrolling)) requestAnimationFrame(frame); else ticking = false;
+    const t = Math.min(1, (now - start) / 3000), d = t * t * t;
+    paint(d, progress());
+    if (t < 1) requestAnimationFrame(frame); else ticking = false;
   }
-  let ticking = true, scrolling = false, idle;
-  addEventListener('scroll', () => {
-    scrolling = true; clearTimeout(idle); idle = setTimeout(() => { scrolling = false; }, 200);
-    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
-  }, { passive: true });
-  requestAnimationFrame(frame);
+  if (reduce) paint(1, 0);
+  else {
+    ticking = true; requestAnimationFrame(frame);
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame((now) => { paint(1, progress()); ticking = false; }); } }, { passive: true });
+  }
+
+  // ---- opened at random: a different note each visit, with its first sentence
+  const opened = document.querySelector('[data-opened]');
+  const notes = JSON.parse(document.getElementById('nb-opened')?.textContent || '[]');
+  let last = -1;
+  function openAt() {
+    if (!opened || !notes.length) return;
+    let i; do { i = Math.floor(Math.random() * notes.length); } while (i === last && notes.length > 1); last = i;
+    const n = notes[i], a = document.createElement('a'), first = document.createElement('span'), again = document.createElement('button');
+    a.href = n.url; a.textContent = `${n.num} ${n.title}`;
+    first.className = 'first'; first.textContent = n.description;
+    again.type = 'button'; again.className = 'again'; again.textContent = 'another page ↻'; again.addEventListener('click', openAt);
+    opened.replaceChildren('Opened at ', a, first, ' ', again);
+    opened.hidden = false; opened.classList.remove('in'); void opened.offsetWidth; opened.classList.add('in');
+  }
+  openAt();
 </script>
