@@ -22,7 +22,7 @@ where $\psi_k$ is the ishibashi state corresponding to the Virasoro module $k\ot
 
 $\text{Ising}^2$ folded is a $c=1$ theory for obvious reasons. What is not as obvious is which free boson. We build Ising using a free Majorana-Weyl Fermion in $2D$  in which we have gauged the Fermion parity. In particular consider the action
 $$
-S = \frac{1}{8\pi} \int \psi \bar \partial \psi + \bar \psi \partial \psi
+S = \frac{1}{8\pi} \int \psi \bar \partial \psi + \bar \psi \partial \bar \psi
 $$
 This theory itself has 4 (untwisted) Virasoro primaries coming from the Neveau Schwartz sector. One is the vacuum, two are $\psi$ and $\bar \psi$ themselves with conformal weights $(\frac{1}{2},0), (0,\frac{1}{2})$, and finally there is $\epsilon =i{:}\psi\bar\psi {:}$ with conformal weight $(\frac{1}{2},\frac{1}{2})$. The fermion parity operator is the one that flips the sign of the holonomy of the fermion effectively switching sectors to the Ramond sector, where there are two primaries $\mu, \sigma$ both with conformal weights $(\frac{1}{16},\frac{1}{16})$, out of which only one is invariant under the parity operation. Therefore when we orbifold by the Fermion parity, the only invariant fields are $1,\epsilon, \sigma$, the familiar Ising Primaries. 
 
