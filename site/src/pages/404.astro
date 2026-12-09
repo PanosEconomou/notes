@@ -1,0 +1,62 @@
+---
+// Netlify serves dist/404.html for any address that matches nothing.
+import Layout from '#outback/components/Layout.astro';
+import Book from '#outback/components/Book.astro';
+import { getBook } from '../book.mjs';
+import { site } from '../site.mjs';
+const book = await getBook();
+// every note's address and name, for guessing what a mistyped address meant
+const known = book.notes.map((n) => ({ url: n.url, title: n.title, num: n.num }));
+---
+<Layout title="Not in the notebook" cursor={site.cursor} measure={site.measure} icon={site.icon}>
+  <main class="note missing">
+    <p class="crumb">404</p>
+    <h1>Not in the notebook</h1>
+    <p>There's no note at <code data-path>this address</code>. It may have been renamed or moved to another chapter.</p>
+    <p class="guess" data-mean hidden>Did you mean <a data-mean-link></a>?</p>
+    <p class="actions">
+      <button class="pill" type="button" data-search hidden><span>Search for “<span data-guess></span>”</span> <kbd>/</kbd></button>
+      <button class="pill" type="button" data-open="contents">Contents <kbd>c</kbd></button>
+      <a class="pill" href="/">Home</a>
+    </p>
+  </main>
+  <Book overlay src="/" />
+</Layout>
+
+<style is:global>
+  .missing .actions a.pill { border: 1px solid var(--line); margin: 0; padding: 0 var(--space-4); border-radius: var(--radius-pill); }
+  .missing .guess { font-size: 1.05em; }
+  .missing .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+</style>
+<script is:inline define:vars={{ known }}>
+  // the closest note address by edit distance, if it is close enough to be a typo
+  const dist = (a, b) => {
+    const d = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      let prev = d[0]; d[0] = i;
+      for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = t; }
+    }
+    return d[b.length];
+  };
+  const here = decodeURIComponent(location.pathname).replace(/\/+$/, '').toLowerCase();
+  let best = null, bestD = Infinity;
+  for (const n of known) { const d = dist(here, decodeURIComponent(n.url).toLowerCase()); if (d < bestD) { best = n; bestD = d; } }
+  if (best && bestD <= Math.max(2, Math.round(here.length * 0.2))) {
+    const a = document.querySelector('[data-mean-link]');
+    a.href = best.url; a.textContent = best.num + ' ' + best.title;
+    document.querySelector('[data-mean]').hidden = false;
+  }
+</script>
+<script>
+  // guess what was meant from the address: /Conformal_Fields+Bozon → "Bozon"
+  const path = decodeURIComponent(location.pathname);
+  const guess = path.split(/[+/]/).filter(Boolean).pop()?.replace(/_/g, ' ').replace(/\.html?$/, '').trim();
+  const code = document.querySelector('[data-path]');
+  if (code) code.textContent = path;
+  const btn = document.querySelector<HTMLButtonElement>('[data-search]');
+  if (btn && guess) {
+    btn.querySelector('[data-guess]')!.textContent = guess;
+    btn.hidden = false;
+    btn.addEventListener('click', () => dispatchEvent(new CustomEvent('outback:search', { detail: guess })));
+  }
+</script>

@@ -2,6 +2,7 @@
 export const site = {
   siteName: 'Notebook',
   cursor: { wobble: 0.75, drag: 0.55, speed: 2 },
+  icon: { svg: '/favicon.svg', png: '/apple-touch-icon.png' },   // the N, in Playfair Display
   contents: { numbers: 'right' },               // 'left' (1.1 Title) or 'right' (Title ...... 1.1)
   measure: { text: '46rem', wide: '920px' },   // notes read wider than the blog's 36rem
   math: {

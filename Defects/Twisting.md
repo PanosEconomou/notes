@@ -944,7 +944,7 @@ Ok but like why do we even care about this? Because of integration by parts. We 
 $$
 \delta_X S(\psi) \coloneqq \left.\frac{d}{d\epsilon}\right|_0S(\kappa(e^{\epsilon X})\psi) = \int_{\Sigma} d \ast T(\tilde X).
 $$
-Ok cool, but isn't the whole point of saying that the current is conserved that this integral is zero? Not necessarily, we define the stress tensor to have this property irrespective of the group action we choose. The reason why it is always possible to do this is a result of variational calculus and it is found [here](../Analysis/Varional_Calculus.md).
+Ok cool, but isn't the whole point of saying that the current is conserved that this integral is zero? Not necessarily, we define the stress tensor to have this property irrespective of the group action we choose. The reason why it is always possible to do this is a result of variational calculus and it is found [here](../Analysis/Variational_Calculus.md).
 
 > **Warning:** There is no reason that $T$ is unique. In fact it isn't, we can add total derivatives to it all day and it will serve the same purpose. Classically we can also add any term that vanishes because of the equations of motion. The key point is that equations of motion in the quantum theory don't always make sense! We consider (i.e. integrate over in the path integral) field configurations that are not solutions of the equations of motion so some classically equivalent stress tensors will stop being equivalent.
 

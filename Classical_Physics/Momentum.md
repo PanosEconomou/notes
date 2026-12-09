@@ -12,7 +12,7 @@ We will use [differential geometry](../Geometry/Bundles.md) as well as [represen
 
 # Phase space
 
-This will be done in the context of Hamiltonian mechanics. However, the only functional difference from Hamiltonian Field theory is that we allow for mathematical structures that are less rigid than smooth manifolds (like infinite dimensional manifolds, or vector bundles with with uncountably dimensional fibers). A more complete exploration of this with the structures encountered in field theory can be found [here](../Projects/CFT/Free_Fields.md#Phase_Spaces). For now we will restrict ourselves in the mechanics case. A complete version of this discussion is found in the following.
+This will be done in the context of Hamiltonian mechanics. However, the only functional difference from Hamiltonian Field theory is that we allow for mathematical structures that are less rigid than smooth manifolds (like infinite dimensional manifolds, or vector bundles with with uncountably dimensional fibers). A more complete exploration of this with the structures encountered in field theory can be found [here](../Projects/CFT/Free_Fields.md#phase-spaces). For now we will restrict ourselves in the mechanics case. A complete version of this discussion is found in the following.
 
 1. [An Introduction to Riemannian Geometry](https://link.springer.com/book/10.1007/978-3-319-08666-8)
 2. [Quantum Theory for Mathematicians](https://link.springer.com/book/10.1007/978-1-4614-7116-5)

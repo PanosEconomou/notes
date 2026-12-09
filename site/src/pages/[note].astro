@@ -16,7 +16,7 @@ const book = await getBook();
 const n = book.byId.get(entry.id);
 const { Content } = await render(entry);
 ---
-<Layout title={`${n.title} · Notebook`} cursor={site.cursor} measure={site.measure}>
+<Layout title={`${n.title} · Notebook`} cursor={site.cursor} measure={site.measure} icon={site.icon}>
   <main class="note">
     <p class="crumb"><button class="crumb-btn" type="button" data-open="contents">{n.chapterNum} {n.chapter} · {n.num}</button></p>
     <Content />

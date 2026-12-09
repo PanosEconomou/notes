@@ -48,7 +48,7 @@ in our normalization. Now we can gauge the fermion parity $(-1)^F$ in that that 
 
 ## Identifications
 
-We have seen [elsewhere](../Conformal_Fields/Bozon.md) that the orbifolded free boson has two extra primaries $\sigma_{1,2}$ with conformal weights $(\frac{1}{16},\frac{1}{16})$. These are the two states with zero mode $0,\pi$ for $\Theta$. The rest of the primaries of the orbifold (apart from the first excited states of $\sigma$) come from the invariant primaries of the untwisted sector given by vertex operators $V_{nw} = e^{in\theta + iw\tilde \theta}$ as 
+We have seen [elsewhere](../Conformal_Fields/Boson.md) that the orbifolded free boson has two extra primaries $\sigma_{1,2}$ with conformal weights $(\frac{1}{16},\frac{1}{16})$. These are the two states with zero mode $0,\pi$ for $\Theta$. The rest of the primaries of the orbifold (apart from the first excited states of $\sigma$) come from the invariant primaries of the untwisted sector given by vertex operators $V_{nw} = e^{in\theta + iw\tilde \theta}$ as 
 $$
 v_{nw} = \frac{V_{nw} + V_{nw}^\dagger}{\sqrt 2}
 $$
