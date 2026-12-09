@@ -1,0 +1,8 @@
+# Netlify reads this file when the site's base directory is "site".
+# Paths here are relative to site/.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
