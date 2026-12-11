@@ -10,6 +10,7 @@ export default defineConfig({
       content: '..',              // the note folders sit next to site/
       ignore: ['site', 'host'],   // top-level folders that are not notes
       math: site.math,           // TeX macros live in src/site.mjs
+      smartypants: true,         // curly quotes and dashes in prose, like the blog
     }),
   ],
 });

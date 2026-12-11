@@ -6,7 +6,7 @@ export const site = {
   preview: { image: '/og.png', siteName: 'Notebook' },   // link previews (og.png is 1200×630)
   icon: { svg: '/favicon.svg', png: '/apple-touch-icon.png' },   // the N, in Playfair Display
   contents: { numbers: 'right' },               // 'left' (1.1 Title) or 'right' (Title ...... 1.1)
-  measure: { text: '46rem', wide: '920px' },   // notes read wider than the blog's 36rem
+  measure: { text: '45rem', wide: '920px' },   // notes read a little wider than the blog's 41rem
   math: {
     font: 'stix2',            // MathJax 4 math font, matched to Source Serif 4
     macros: {                 // carried over from the old site
