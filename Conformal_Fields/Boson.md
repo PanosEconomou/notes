@@ -861,9 +861,85 @@ $$
 
 
 
- 
+# Squaring Ising
+
+Let's carefully write the dictionary between $\text{Ising}^2$ and the free boson orbifold. We will take this step by step trying to make some conventions explicit because I am so tired having to look this up every 5 days.
+
+## Free Majorana Fermion
+
+Let's use the convention $g=\frac{1}{2\pi}$ throughout this section. Then with some hindsight for consistency we can write the action of the free Majorana Fermion to be
+$$
+S[\psi] = \frac{1}{2\pi} \int_{\Sigma} \psi \bar \partial \psi + \bar \psi \partial \bar \psi.
+$$
+Then we continue with some exploration by calculating the two point function to be
+$$
+\langle \psi(x) \psi(y)\rangle = \frac{1}{x-y},
+$$
+hence the choice of normalization. Similarly the stress tensor is given by $T={:}\psi\partial\psi{:}$. The untwisted sector has 4 primary fields. The vacuum, $\psi,\bar\psi,$ and $\psi\bar\psi$. The twisted sector provides us with a couple of extra primaries $\sigma, \mu$ with dimensions $(\frac{1}{16},\frac{1}{16})$. They are separated by how fermion parity acts. Fermion parity is the symmetry that acts like $(-1)^{F}\psi = -\psi (-1)^{F}$ and $(-1)^{F}\bar \psi= - \bar \psi(-1)^{F}$. We can arbitrarily choose which one of $\sigma, \mu$ to fix under fermion parity so let's choose $\sigma$. In addition we know that the ope satisfies
+$$
+\psi(x)\sigma(y) \sim \frac{\mu(y)}{\sqrt{x-y}} + \cdots
+$$
+I think this is pretty much everything we need to start doing some calculations. These are well known results that can be found in Di Francesco.
 
 
+
+## The Dirac Fermion
+
+The Dirac Fermion is just two Majoranas. We can write the complex operator $\Psi= \frac{\psi_1 + i\psi_2}{\sqrt{2}}$, and $\bar\Psi=\frac{\bar\psi_1+i\bar\psi_2}{\sqrt{2}}$, which is the right normalization for the sum of the two actions to give the Dirac Fermion action. Now we can proceed. We notice that since each field is a complex number we can write them as $\Psi = {:}e^{i \phi}{:}$ and $\bar \Psi = {:}e^{-i\bar\phi}{:}$. But we would be wrong!
+
+As written these things are spinor fields but commuting ones. For the Fermionic theory we need them to be anticommuting. The standard trick is to write 
+$$
+\bar \Psi = (-1)^{N} {:}e^{-i\bar\phi}{:} \qquad N = \frac{1}{2\pi i}\int_{S^1} \partial \phi,
+$$
+while keeping $\Psi$ the same as before. Now these two operators anticommute as expected. Now we can write down some stuff. Notice that classically the kinetic term gives
+$$
+\Psi^\dagger\bar \partial \Psi = i \bar \partial \phi,
+$$
+which is a total derivative. Therefore, if we try to naively write this theory as a Bosonic theory we get nothing. This shouldn't be surprising. We shouldn't expect to quantize Bosons and get fermions. Which is why **bosonization doesn't mean that fermions in 2D are bosons!**
+
+## What is Bosonization then?
+
+Here is what is going on. Notice that there is a cool operator hiding here and that is $\partial \phi$ and $\bar \partial \bar \phi$ which are simple currents. These two operators are "local" in the sense that they have local OPEs but more importantly their modes form two $\hat{\mathfrak{u}}(1)$ chiral algebras! With a little more digging we can find that this is the same chiral algebra as the one at the radius $R=2$ compact free boson as well as its orbifold (these theories have larger chiral algebras as well but this is besides the point). 
+
+The idea is then that since these are symmetries of the Dirac Fermion, its Hilbert space is built by the same modules as the Hilbert space of the compact and orbifolded free bosons. All that could be different is how the modules are arranged within the "sectors" of the theory, but this can be achieved through discrete gauging since this would change the how the chiral modules are paired.
+
+This means that if you give me an experiment to do with a free fermion in 2D I can tell you an experiment you can do with a free boson in 2D (either compact or orbifolded) such that you get the same answer. So what people refer to as the "Bosonized free Dirac fermion" is the compact boson theory that we can use to get every Fermionic observable. By no means these are the same theory. (Or I guess depending on what metaphysical interpretation you have about QFT you might disagree. The real point here is that you can't go and plug in $\Psi = e^{i\phi}$ in the Lagrangian and be like: SEEE? These theories are just a change of variables away!)
+
+So if we had discovered compact bosons on the orbifold at the same time as on the circle, we would perhaps live in a world that says things like
+
+> There are two Bosonizations of the free Dirac Fermion in 2D. One on the circle and one on its orbifold.
+
+Instead, we live in a dark, miserable world where by Bosonization we mean the circle one. Anyway, thanks for coming to my TED talk.
+
+## Gauging really is the way to go
+
+Now, let's do something actually practical. We now want to answer the question, which boson theory can we build with the same affine $\hat{\mathfrak{u}}(1)$ modules? The quick answer is: figure out the level, i.e. the radius, and then there really are only two possible modular invariants. But, you say, I want a map between observables! I want to know which observables from the free boson end up being local and which end up being in twisted sectors. 
+
+The tool that keeps track of this is discrete gauging. Turns out that if you gauge the Fermion parity of the full Dirac fermion you get to the circle boson, while if you gauge the fermion parity of each copy of Majoranas independently you get to the orbifold. Why? I am sure that there is a cute instructive way to visualize this using spin structures and how fermion parity helps you kill states that live in the orbifold or the circle, but to be honest, I am functioning with 4 hours of sleep so at some point I will probably maybe potentially write this down.
+
+With the fermion parity operator we can now see that after gauging, if we write the stress tensor in terms of $\phi$ we will get the stress tensor of a free compact boson $\phi$ which is the entire point of introducing the change of variables in the first place. Here is a table with identifications
+
+| Fermion                                                      | Boson                                                  | Notes                                                        |
+| ------------------------------------------------------------ | ------------------------------------------------------ | ------------------------------------------------------------ |
+| $\Psi$                                                       | ${:}e^{i\phi}{:}$                                      | $h=\tfrac12$; $h({:}e^{iq\phi}{:})=\tfrac{q^2}{2}$           |
+| $\Psi^\dagger$                                               | ${:}e^{-i\phi}{:}$                                     |                                                              |
+| $\bar\Psi$                                                   | $(-1)^{N}\,{:}e^{-i\bar\phi}{:}$                       | $(-1)^N$ ensures $\{\Psi,\bar\Psi\}=0$; sign of exponent is a convention |
+| $\bar\Psi^\dagger$                                           | $(-1)^{N}\,{:}e^{i\bar\phi}{:}$                        |                                                              |
+| $J={:}\Psi^\dagger\Psi{:}$                                   | $-i\partial\phi$                                       | there is some ordering convention. (i.e. point splitting)    |
+| $\bar J={:}\bar\Psi^\dagger\bar\Psi{:}$                      | $i\bar\partial\bar\phi$                                | same ordering convention                                     |
+| ${:}\Psi^\dagger\partial\Psi{:}$                             | $\tfrac12(\partial\phi)^2-\tfrac i2\partial^2\phi$     | from point-splitting                                         |
+| ${:}\partial\Psi^\dagger\,\Psi{:}$                           | $-\tfrac12(\partial\phi)^2-\tfrac i2\partial^2\phi$    | from point-splitting                                         |
+| $T_1+T_2=\tfrac12\big({:}\partial\Psi^\dagger\Psi{:}-{:}\Psi^\dagger\partial\Psi{:}\big)$ | $-\tfrac12(\partial\phi)^2$                            | $=-\tfrac12(\psi_1\partial\psi_1+\psi_2\partial\psi_2)$      |
+| $T_1-T_2=-\tfrac12\big({:}\Psi\partial\Psi{:}+{:}\Psi^\dagger\partial\Psi^\dagger{:}\big)$ | $\tfrac12\big({:}e^{2i\phi}{:}+{:}e^{-2i\phi}{:}\big)$ | ${:}\Psi\partial\Psi{:}=-{:}e^{2i\phi}{:}$                   |
+| $\psi_1\bar\psi_1+\psi_2\bar\psi_2=\Psi^\dagger\bar\Psi+\Psi\bar\Psi^\dagger$ | $\propto\cos(\phi+\bar\phi)$                           | Dirac mass; up to factors of $(-1)^N$ and normalization      |
+| $X$ (field)                                                  | $\phi+\bar\phi$                                        | $\mathcal L=\frac{1}{8\pi}(\partial_\mu X)^2$; mass term is pure momentum |
+| $\tilde X$ (dual)                                            | $\phi-\bar\phi$                                        | fermion number is winding of $X$                             |
+| vector $U(1)$: $\Psi\to e^{i\alpha}\Psi,\ \bar\Psi\to e^{i\alpha}\bar\Psi$ | $\phi\to\phi+\alpha,\ \bar\phi\to\bar\phi-\alpha$      | shifts $\tilde X$                                            |
+| axial $U(1)$: $\Psi\to e^{i\alpha}\Psi,\ \bar\Psi\to e^{-i\alpha}\bar\Psi$ | $\phi\to\phi+\alpha,\ \bar\phi\to\bar\phi+\alpha$      | shifts $X$                                                   |
+| $C$: $\psi_2\to-\psi_2,\ \bar\psi_2\to-\bar\psi_2$           | $\phi\to-\phi,\ \bar\phi\to-\bar\phi$                  | orbifold $\mathbb Z_2$ (Ising² = circle$/C$)                 |
+| left chiral shift                                            | $\phi\to\phi+\alpha,\ \bar\phi\to\bar\phi$             | combination of the two $U(1)$s                               |
+
+**Conventions.** $g = \frac{1}{2\pi} \implies \phi(z)\phi(w)\sim-\log(z-w)$, $\bar\phi(\bar z)\bar\phi(\bar w)\sim-\log(\bar z-\bar w)$.
 
 
 
