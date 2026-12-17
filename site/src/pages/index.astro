@@ -8,7 +8,7 @@ const book = await getBook();
 ---
 <Layout title="Notebook" cursor={site.cursor} measure={site.measure} icon={site.icon} preview={site.preview} bodyClass="home"
   description="Panos' physics and maths notebook: notes with contents and an index of defined terms.">
-  <Hero notes={book.notes.map((n) => ({ url: n.url, num: n.num, title: n.title, description: n.description }))} />
+  <Hero />
   <main class="sheet" id="sheet" data-ink-surface>
     <Book book={book} math={site.math} numbers={site.contents.numbers} />
   </main>
