@@ -30,7 +30,7 @@ Now to map the a actual subsets to some field like the real numbers. What we con
 
 1. $\mu(\emptyset) = 0$
 2. $\mu(A) \geq 0 \ \forall A\in \Sigma$
-3. Given a sequence $\{A_k\} \subset \Sigma$ we have $\mu(\bigcup_kA_k) = \sum_k \mu(A_k)$
+3. Given a sequence $\{A_k\} \subset \Sigma$ we have $\mu(\bigcup_kA_k) \leq \sum_k \mu(A_k)$
 
 Also the pair $(S,\Sigma,\mu)$ is called a <u>measure space</u>.
 
