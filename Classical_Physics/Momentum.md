@@ -242,7 +242,7 @@ $$
 $$
 G_p \coloneqq \{g\in G \mid \rho(g)(p) = p\},
 $$
-is called the **group of stabilizers of** $p$. Further more, the **orbit of **$p$ is the set 
+is called the **group of stabilizers of** $p$. Further more, the **orbit of** $p$ is the set 
 $$
 O_p=G\cdot p = \rho(G)p \coloneqq\{\rho(g)(p) \in M \mid g\in G\}.
 $$

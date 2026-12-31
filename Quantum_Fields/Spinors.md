@@ -374,7 +374,7 @@ We can use this to see how the spinors affect the vectors of Minkowski space!
 
 We can define the natural representation of the orthochronous spin group by copy pasting it from the representation of the clifford algebra since the spin groups are subspaces of it. 
 
-**<u>Definition:</u>** The **spinor representation of the **$\text{Spin}^+(s,t)$ **group** is the restriction 
+**<u>Definition:</u>** The **spinor representation of the $\text{Spin}^+(s,t)$ group** is the restriction 
 
 $$
 \kappa : \text{Spin}^+(s,t) \to GL(\Delta_n)
