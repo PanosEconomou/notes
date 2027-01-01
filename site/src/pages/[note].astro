@@ -2,6 +2,7 @@
 // One page per note, at the same addresses as the old site: /Defects+Gauging
 import { getCollection, render } from 'astro:content';
 import Layout from '#outback/components/Layout.astro';
+import Legend from '../components/Legend.astro';
 import Book from '#outback/components/Book.astro';
 import Disc from '#outback/components/Disc.astro';
 import { getBook } from '../book.mjs';
@@ -16,7 +17,7 @@ const book = await getBook();
 const n = book.byId.get(entry.id);
 const { Content } = await render(entry);
 ---
-<Layout title={`${n.title} · Notebook`} cursor={site.cursor} measure={site.measure} icon={site.icon}
+<Layout help={false} title={`${n.title} · Notebook`} cursor={site.cursor} measure={site.measure} icon={site.icon}
   description={n.description} preview={{ ...site.preview, type: 'article' }}>
   <main class="note">
     <p class="crumb"><button class="crumb-btn" type="button" data-open="contents">{n.chapterNum} {n.chapter} · {n.num}</button></p>
@@ -27,4 +28,5 @@ const { Content } = await render(entry);
   </main>
   <Disc label={n.num} />
   <Book current={n.url} overlay src="/" />
+  <Legend />
 </Layout>

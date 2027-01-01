@@ -1,0 +1,18 @@
+---
+// The notebook's keys legend (the sheet itself is outback's: #outback/components/Legend.astro).
+// The ? button in the book's bar and the ? key open it.
+import Legend from '#outback/components/Legend.astro';
+const cards = [
+  { keys: [['j'], ['k']], what: 'Scroll', scene: 'scroll' },
+  { keys: [['J'], ['K']], what: 'Sections', scene: 'jump' },
+  { keys: [['g'], ['G']], what: 'Top, bottom', scene: 'ends' },
+  { keys: [['h'], ['l']], what: 'Columns', scene: 'tab' },
+  { keys: [['⏎', 'Enter']], what: 'Open', scene: 'list' },
+  { keys: [['/']], what: 'Search', scene: 'search' },
+  { keys: [['c'], ['i']], what: 'Contents, index', scene: 'book' },
+  { keys: [['d']], what: 'Theme', scene: 'theme' },
+  { keys: [['?']], what: 'Keys', scene: 'open' },
+  { keys: [['Esc', 'Escape']], what: 'Back', scene: 'close' },
+];
+---
+<Legend cards={cards} />

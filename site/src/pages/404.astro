@@ -1,6 +1,7 @@
 ---
 // Netlify serves dist/404.html for any address that matches nothing.
 import Layout from '#outback/components/Layout.astro';
+import Legend from '../components/Legend.astro';
 import Book from '#outback/components/Book.astro';
 import { getBook } from '../book.mjs';
 import { site } from '../site.mjs';
@@ -8,7 +9,7 @@ const book = await getBook();
 // every note's address and name, for guessing what a mistyped address meant
 const known = book.notes.map((n) => ({ url: n.url, title: n.title, num: n.num }));
 ---
-<Layout title="Not in the notebook" cursor={site.cursor} measure={site.measure} icon={site.icon}>
+<Layout help={false} title="Not in the notebook" cursor={site.cursor} measure={site.measure} icon={site.icon}>
   <main class="note missing">
     <p class="crumb">404</p>
     <h1>Not in the notebook</h1>
@@ -21,6 +22,7 @@ const known = book.notes.map((n) => ({ url: n.url, title: n.title, num: n.num })
     </p>
   </main>
   <Book overlay src="/" />
+  <Legend />
 </Layout>
 
 <style is:global>
