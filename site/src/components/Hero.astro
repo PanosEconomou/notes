@@ -1,7 +1,7 @@
 ---
 // The home page's cover, a title page: the manifold from the original site draws itself in and the
 // title types itself. Scrolling runs the drawing backwards like a pen lifting off; then p drops onto
-// the page and draws the line where the contents page starts.
+// the page and draws the line where the contents page starts, while the cover drifts up behind it.
 ---
 <header class="hero" data-hero>
   <div class="hero-in">
@@ -51,7 +51,6 @@
   /* the pen that leaves the drawing and draws the page's line */
   .pen-layer { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 5; overflow: visible; }
   .pen-layer circle { fill: var(--accent); }
-  .pen-layer line { stroke-width: 1; stroke-linecap: round; }
   .hero-art { margin: 0; }
   .manifold { display: block; width: 100%; height: auto; max-height: 62svh; overflow: visible; }
   /* starts undrawn (attributes in the SVG); the script below draws it in */
@@ -106,14 +105,21 @@
   const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   const seg = (s, a, b) => Math.max(0, Math.min(1, (s - a) / (b - a)));
 
-  // the pen: a dot and a line above the page, used while scrolling from the cover to the contents
+  // the pen: a dot and a line above the page, used while scrolling from the cover to the contents.
+  // The drop follows the scroll down onto the contents page's edge; once it lands, the line draws
+  // itself out to both edges (over .6 s, whatever the scroll does next), thick with ink where it
+  // landed and thinning to a hairline, stays blue a moment, then settles into the page's own line.
+  // Scrolling back up before it's done draws it back into the drop.
   const NS = 'http://www.w3.org/2000/svg';
   const layer = document.createElementNS(NS, 'svg'); layer.setAttribute('class', 'pen-layer'); layer.setAttribute('aria-hidden', 'true');
-  const dot = document.createElementNS(NS, 'circle'), rule = document.createElementNS(NS, 'line');
-  layer.append(dot, rule); document.body.appendChild(layer);
+  const dot = document.createElementNS(NS, 'circle'), rule = document.createElementNS(NS, 'path');
+  layer.append(rule, dot); document.body.appendChild(layer);
   const px = +p.getAttribute('cx'), py = +p.getAttribute('cy');
+  const inner = hero.querySelector('.hero-in'), cue = hero.querySelector('.hero-cue');
+  const GROW = .6, HOLD = .35, SETTLE = 1.1;   // seconds
+  let g = 0, hold = 0, d = 0;                  // g: how far the line has drawn itself; hold: time since it finished
 
-  function paint(d, s) {
+  function paint(s, dt) {
     // d: how far the intro has drawn (0 → 1); s: scroll from the cover to the contents (0 → 1)
     const back = ease(seg(s, 0, .5)), shown = d * (1 - back);
     lines.forEach((el) => { el.style.strokeDashoffset = String(1 - shown); });
@@ -121,35 +127,44 @@
     const lift = d * (1 - seg(s, 0, .28));
     lifts.forEach((el) => { el.style.opacity = String(lift); });
     welcome.style.opacity = String(1 - .8 * seg(s, .1, .6));
-    // p drops onto the line where the contents page starts, then draws it out to both edges
-    const drop = ease(seg(s, .45, .75)), grow = ease(seg(s, .7, 1)), active = s > .45 && s < 1;
-    p.style.opacity = s > .45 ? '0' : String(Math.min(1, d * 4));
+    // the cover drifts up at half the speed of the page, so the contents page slides up over it
+    if (!reduce) inner.style.transform = `translateY(${(Math.min(scrollY, hero.offsetHeight) * .45).toFixed(1)}px)`;
+    if (cue) cue.style.opacity = String(1 - seg(s, 0, .2));
+    // the drop follows the scroll; the line, once it has landed, runs on its own time
+    const drop = ease(seg(s, .45, .75));
+    const landed = s >= .72;
+    g = Math.max(0, Math.min(1, g + (landed ? 1 : -1.6) * dt / GROW));
+    hold = g >= 1 ? hold + dt : 0;
+    const grow = ease(g), settle = ease(seg(hold, HOLD, HOLD + SETTLE));
+    const penOn = (s > .45 || g > 0) && settle < 1;
+    p.style.opacity = s > .45 || g > 0 ? '0' : String(Math.min(1, d * 4));
     const m = art.getScreenCTM();
-    if (active && m) {
+    if (penOn && m) {
       const a = new DOMPoint(px, py).matrixTransform(m), y = sheet.getBoundingClientRect().top;
       dot.setAttribute('cx', a.x.toFixed(1)); dot.setAttribute('cy', (a.y + (y - a.y) * drop).toFixed(1));
-      dot.setAttribute('r', (3 * m.a * (1 - .6 * grow)).toFixed(2));
-      rule.setAttribute('x1', (a.x * (1 - grow)).toFixed(1)); rule.setAttribute('x2', (a.x + (innerWidth - a.x) * grow).toFixed(1));
-      rule.setAttribute('y1', y.toFixed(1)); rule.setAttribute('y2', y.toFixed(1));
-      rule.style.stroke = `color-mix(in srgb, var(--accent) ${Math.round(100 - 100 * grow)}%, var(--line))`;
+      dot.setAttribute('r', (3.4 * m.a * (1 - .6 * grow)).toFixed(2));
+      // a lens of ink: thick where it landed (3.5 px), down to a hairline as it reaches the edges
+      const x1 = a.x * (1 - grow), x2 = a.x + (innerWidth - a.x) * grow, t = 3.5 * (1 - grow) + 1 * grow;
+      rule.setAttribute('d', `M${x1.toFixed(1)} ${y.toFixed(1)}Q${a.x.toFixed(1)} ${(y - t).toFixed(1)} ${x2.toFixed(1)} ${y.toFixed(1)}Q${a.x.toFixed(1)} ${(y + t).toFixed(1)} ${x1.toFixed(1)} ${y.toFixed(1)}Z`);
+      rule.style.fill = `color-mix(in srgb, var(--accent) ${Math.round(100 - 100 * settle)}%, var(--line))`;
     }
-    dot.style.opacity = active && grow < 1 ? '1' : '0';
-    rule.style.opacity = active && grow > 0 ? '1' : '0';
-    sheet.classList.toggle('drawing', active);   // the page's own line hides while the pen draws it
+    dot.style.opacity = penOn && grow < 1 ? '1' : '0';
+    rule.style.opacity = penOn && grow > 0 ? '1' : '0';
+    sheet.classList.toggle('drawing', penOn);   // the page's own line hides while the pen draws it
+    return (landed ? g < 1 || settle < 1 : g > 0);   // still moving by itself
   }
 
   // draw in over 3 s (an ease-in, like the original), then follow the scroll
-  let start = null, ticking = false;
+  let start = null, last = null, running = false;
   const progress = () => Math.max(0, Math.min(1, scrollY / (hero.offsetHeight * 0.7)));
   function frame(now) {
     if (start === null) start = now;
-    const t = Math.min(1, (now - start) / 3000), d = t * t * t;
-    paint(d, progress());
-    if (t < 1) requestAnimationFrame(frame); else ticking = false;
+    const dt = last === null ? 0 : Math.min(.05, (now - last) / 1000); last = now;
+    const t = Math.min(1, (now - start) / 3000); d = t * t * t;
+    const moving = paint(progress(), dt);
+    if (t < 1 || moving) requestAnimationFrame(frame); else { running = false; last = null; }
   }
-  if (reduce) paint(1, 0);
-  else {
-    ticking = true; requestAnimationFrame(frame);
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame((now) => { paint(1, progress()); ticking = false; }); } }, { passive: true });
-  }
+  const kick = () => { if (!running) { running = true; requestAnimationFrame(frame); } };
+  if (reduce) { d = 1; paint(0, 0); addEventListener('scroll', () => { g = progress() >= .72 ? 1 : 0; hold = 9; paint(progress(), 0); }, { passive: true }); }
+  else { kick(); addEventListener('scroll', kick, { passive: true }); }
 </script>
